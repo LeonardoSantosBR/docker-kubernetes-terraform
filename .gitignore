@@ -34,3 +34,6 @@ build/
 
 ### Properties ###
 application.properties
+
+### Docker Compose ###
+docker-compose.yml
