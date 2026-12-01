@@ -1,0 +1,10 @@
+.git
+.github
+.vscode
+.mvn
+src
+target/*
+!target/library-api-*.jar
+docker-compose.yml
+Dockerfile
+README.md
