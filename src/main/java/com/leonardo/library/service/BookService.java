@@ -1,7 +1,7 @@
 package com.leonardo.library.service;
 
-import com.leonardo.library.dto.BookRequest;
-import com.leonardo.library.dto.BookResponse;
+import com.leonardo.library.dto.book.BookRequest;
+import com.leonardo.library.dto.book.BookResponse;
 import com.leonardo.library.entity.BookEntity;
 import com.leonardo.library.exception.ResourceNotFoundException;
 import com.leonardo.library.repository.BookRepository;

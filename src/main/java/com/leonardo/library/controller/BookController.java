@@ -3,8 +3,8 @@ package com.leonardo.library.controller;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
-import com.leonardo.library.dto.BookRequest;
-import com.leonardo.library.dto.BookResponse;
+import com.leonardo.library.dto.book.BookRequest;
+import com.leonardo.library.dto.book.BookResponse;
 import com.leonardo.library.service.BookService;
 
 import java.util.List;
