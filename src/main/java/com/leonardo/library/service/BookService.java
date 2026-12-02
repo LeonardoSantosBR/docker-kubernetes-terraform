@@ -24,8 +24,7 @@ public class BookService {
         validate(request);
         return BookResponse.from(bookRepository.save(new BookEntity(
                 request.name(),
-                request.author(),
-                Boolean.TRUE.equals(request.is_rent()))));
+                request.author())));
     }
 
     @Transactional(readOnly = true)
@@ -42,7 +41,7 @@ public class BookService {
     public BookResponse update(UUID id, BookRequest request) {
         validate(request);
         BookEntity book = getBook(id);
-        book.update(request.name(), request.author(), Boolean.TRUE.equals(request.is_rent()));
+        book.update(request.name(), request.author());
         return BookResponse.from(book);
     }
 

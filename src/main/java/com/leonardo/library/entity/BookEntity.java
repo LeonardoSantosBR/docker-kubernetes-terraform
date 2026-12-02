@@ -24,9 +24,6 @@ public class BookEntity {
     @Column(nullable = false, length = 150)
     private String author;
 
-    @Column(name = "is_rent", nullable = false)
-    private boolean rent;
-
     @Column(name = "created_at", nullable = false)
     private OffsetDateTime createdAt;
 
@@ -39,10 +36,9 @@ public class BookEntity {
     protected BookEntity() {
     }
 
-    public BookEntity(String name, String author, boolean rent) {
+    public BookEntity(String name, String author) {
         this.name = name;
         this.author = author;
-        this.rent = rent;
     }
 
     @PrePersist
@@ -69,10 +65,6 @@ public class BookEntity {
         return author;
     }
 
-    public boolean isRent() {
-        return rent;
-    }
-
     public OffsetDateTime getCreatedAt() {
         return createdAt;
     }
@@ -85,10 +77,9 @@ public class BookEntity {
         return deletedAt;
     }
 
-    public void update(String name, String author, boolean rent) {
+    public void update(String name, String author) {
         this.name = name;
         this.author = author;
-        this.rent = rent;
         this.updatedAt = OffsetDateTime.now();
     }
 
