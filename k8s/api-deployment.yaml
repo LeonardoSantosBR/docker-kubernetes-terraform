@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: library-api
-          image: library-api:3.0
+          image: library-api:4.0
           imagePullPolicy: IfNotPresent
           ports:
             - name: http

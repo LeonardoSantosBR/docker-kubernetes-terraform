@@ -15,8 +15,8 @@ import java.util.UUID;
 public class BookService {
     private final BookRepository bookRepository;
 
-    public BookService(BookRepository repository) {
-        this.bookRepository = repository;
+    public BookService(BookRepository bookRepository) {
+        this.bookRepository = bookRepository;
     }
 
     @Transactional

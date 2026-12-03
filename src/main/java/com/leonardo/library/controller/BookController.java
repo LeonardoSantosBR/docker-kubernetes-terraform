@@ -15,8 +15,8 @@ import java.util.UUID;
 public class BookController {
     private final BookService bookService;
 
-    public BookController(BookService service) {
-        this.bookService = service;
+    public BookController(BookService bookService) {
+        this.bookService = bookService;
     }
 
     @PostMapping

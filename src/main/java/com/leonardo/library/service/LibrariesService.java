@@ -1,6 +1,7 @@
 package com.leonardo.library.service;
 
-import com.leonardo.library.dto.*;
+import com.leonardo.library.dto.libraries.LibrariesRequest;
+import com.leonardo.library.dto.libraries.LibrariesResponse;
 import com.leonardo.library.entity.LibrariesEntity;
 import com.leonardo.library.exception.ResourceNotFoundException;
 import com.leonardo.library.repository.LibrariesRepository;
@@ -12,8 +13,8 @@ import java.util.*;
 public class LibrariesService {
     private final LibrariesRepository librariesRepository;
 
-    public LibrariesService(LibrariesRepository r) {
-        librariesRepository = r;
+    public LibrariesService(LibrariesRepository librariesRepository) {
+        this.librariesRepository = librariesRepository;
     }
 
     @Transactional

@@ -1,6 +1,7 @@
 package com.leonardo.library.controller;
 
-import com.leonardo.library.dto.*;
+import com.leonardo.library.dto.libraries.LibrariesRequest;
+import com.leonardo.library.dto.libraries.LibrariesResponse;
 import com.leonardo.library.service.LibrariesService;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -11,14 +12,14 @@ import java.util.*;
 public class LibrariesController {
     private final LibrariesService librariesService;
 
-    public LibrariesController(LibrariesService s) {
-        librariesService = s;
+    public LibrariesController(LibrariesService librariesService) {
+        this.librariesService = librariesService;
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public LibrariesResponse create(@RequestBody LibrariesRequest r) {
-        return librariesService.create(r);
+    public LibrariesResponse create(@RequestBody LibrariesRequest request) {
+        return librariesService.create(request);
     }
 
     @GetMapping
@@ -32,8 +33,8 @@ public class LibrariesController {
     }
 
     @PutMapping("/{id}")
-    public LibrariesResponse update(@PathVariable UUID id, @RequestBody LibrariesRequest r) {
-        return librariesService.update(id, r);
+    public LibrariesResponse update(@PathVariable UUID id, @RequestBody LibrariesRequest request) {
+        return librariesService.update(id, request);
     }
 
     @DeleteMapping("/{id}")

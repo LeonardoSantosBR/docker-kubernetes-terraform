@@ -1,4 +1,4 @@
-package com.leonardo.library.dto;
+package com.leonardo.library.dto.libraries;
 
 import com.leonardo.library.entity.LibrariesEntity;
 import java.time.OffsetDateTime;
