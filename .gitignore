@@ -37,3 +37,13 @@ application.properties
 
 ### Docker Compose ###
 docker-compose.yml
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+crash.log
+
+# Kubernetes
+k8s/*-secret.yaml
