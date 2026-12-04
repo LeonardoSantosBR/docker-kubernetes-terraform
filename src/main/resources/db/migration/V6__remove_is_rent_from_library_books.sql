@@ -1,0 +1,1 @@
+ALTER TABLE library_books DROP COLUMN is_rent;

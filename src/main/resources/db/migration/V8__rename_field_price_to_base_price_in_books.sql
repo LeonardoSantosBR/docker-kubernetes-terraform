@@ -1,0 +1,1 @@
+ALTER TABLE books RENAME COLUMN price TO base_price;

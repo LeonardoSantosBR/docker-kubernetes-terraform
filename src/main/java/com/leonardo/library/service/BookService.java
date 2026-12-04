@@ -22,9 +22,8 @@ public class BookService {
     @Transactional
     public BookResponse create(BookRequest request) {
         validate(request);
-        return BookResponse.from(bookRepository.save(new BookEntity(
-                request.name(),
-                request.author())));
+        return BookResponse
+                .from(bookRepository.save(new BookEntity(request.name(), request.author(), request.base_price())));
     }
 
     @Transactional(readOnly = true)
@@ -41,7 +40,7 @@ public class BookService {
     public BookResponse update(UUID id, BookRequest request) {
         validate(request);
         BookEntity book = getBook(id);
-        book.update(request.name(), request.author());
+        book.update(request.name(), request.author(), request.base_price());
         return BookResponse.from(book);
     }
 

@@ -8,6 +8,8 @@ import jakarta.persistence.Id;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
+
+import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 import java.util.UUID;
 
@@ -33,12 +35,16 @@ public class BookEntity {
     @Column(name = "deleted_at")
     private OffsetDateTime deletedAt;
 
+    @Column(name = "base_price", precision = 10, scale = 2)
+    private BigDecimal base_price;
+
     protected BookEntity() {
     }
 
-    public BookEntity(String name, String author) {
+    public BookEntity(String name, String author, BigDecimal base_price) {
         this.name = name;
         this.author = author;
+        this.base_price = base_price;
     }
 
     @PrePersist
@@ -65,6 +71,10 @@ public class BookEntity {
         return author;
     }
 
+    public BigDecimal getBasePrice() {
+        return base_price;
+    }
+
     public OffsetDateTime getCreatedAt() {
         return createdAt;
     }
@@ -77,9 +87,10 @@ public class BookEntity {
         return deletedAt;
     }
 
-    public void update(String name, String author) {
+    public void update(String name, String author, BigDecimal base_price) {
         this.name = name;
         this.author = author;
+        this.base_price = base_price;
         this.updatedAt = OffsetDateTime.now();
     }
 
