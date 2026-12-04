@@ -5,5 +5,5 @@ variable "db_password" {
 
 variable "api_image" {
   type    = string
-  default = "library-api:4.0"
+  default = "library-api:5.0"
 }
