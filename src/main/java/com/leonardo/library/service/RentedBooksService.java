@@ -11,12 +11,12 @@ import java.time.OffsetDateTime;
 @Service
 public class RentedBooksService {
     private final RentedBooksRepository rentedBooksRepository;
-    private final BookRepository booksRepository;
+    private final BooksRepository booksRepository;
     private final LibrariesRepository librariesRepository;
 
     public RentedBooksService(
             RentedBooksRepository rentedBooksRepository,
-            BookRepository booksRepository,
+            BooksRepository booksRepository,
             LibrariesRepository librariesRepository) {
         this.rentedBooksRepository = rentedBooksRepository;
         this.booksRepository = booksRepository;
@@ -31,8 +31,9 @@ public class RentedBooksService {
         if (librariesRepository.findByIdAndDeletedAtIsNull(request.libraryId()).isEmpty())
             throw new ResourceNotFoundException("Library not found: " + request.libraryId());
         OffsetDateTime rentedAt = request.rentedAt() == null ? OffsetDateTime.now() : request.rentedAt();
-        return RentedBooksResponse.from(rentedBooksRepository.save(new RentedBooksEntity(request.bookId(), request.libraryId(),
-                request.ownerCpf(), rentedAt, request.dueAt(), request.price())));
+        return RentedBooksResponse
+                .from(rentedBooksRepository.save(new RentedBooksEntity(request.bookId(), request.libraryId(),
+                        request.ownerCpf(), rentedAt, request.dueAt(), request.price())));
     }
 
     private void validate(RentedBooksRequest r) {

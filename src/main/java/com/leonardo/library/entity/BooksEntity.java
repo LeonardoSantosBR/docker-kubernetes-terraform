@@ -15,7 +15,7 @@ import java.util.UUID;
 
 @Entity
 @Table(name = "books")
-public class BookEntity {
+public class BooksEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
@@ -38,10 +38,10 @@ public class BookEntity {
     @Column(name = "base_price", precision = 10, scale = 2)
     private BigDecimal base_price;
 
-    protected BookEntity() {
+    protected BooksEntity() {
     }
 
-    public BookEntity(String name, String author, BigDecimal base_price) {
+    public BooksEntity(String name, String author, BigDecimal base_price) {
         this.name = name;
         this.author = author;
         this.base_price = base_price;

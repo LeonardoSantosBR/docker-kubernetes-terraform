@@ -12,12 +12,12 @@ import java.util.*;
 public class LibraryBooksService {
     private final LibraryBooksRepository libraryBooksRepository;
     private final LibrariesRepository librariesRepository;
-    private final BookRepository booksRepository;
+    private final BooksRepository booksRepository;
 
     public LibraryBooksService(
             LibraryBooksRepository libraryBooksRepository,
             LibrariesRepository librariesRepository,
-            BookRepository bookRepository) {
+            BooksRepository bookRepository) {
         this.libraryBooksRepository = libraryBooksRepository;
         this.librariesRepository = librariesRepository;
         this.booksRepository = bookRepository;
