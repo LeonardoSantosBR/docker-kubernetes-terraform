@@ -189,3 +189,54 @@ kind delete cluster --name library
 - Expose the API through an Ingress
 - Automate build, `terraform plan` and `terraform apply` with GitHub Actions
 - Deploy to a managed cluster (EKS, GKE or AKS) and use a managed database
+
+## CI/CD
+
+Every push and pull request goes through a GitHub Actions pipeline (`.github/workflows/ci.yml`). The pipeline runs entirely on free GitHub-hosted runners: the Kubernetes cluster used for the end-to-end test is a disposable kind cluster created inside the runner.
+
+```
+ push / PR
+    │
+    ├──► build ─────────► publish ─────────► e2e
+    │    tests +          image to GHCR      kind + terraform apply
+    │    Postgres         (main only)        + smoke test
+    │
+    └──► terraform
+         fmt + validate
+```
+
+| Job         | Runs on        | What it does                                                                                                                                   |
+| ----------- | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `build`     | push and PR    | Builds the project and runs the tests against a real PostgreSQL service container, so the Flyway migrations are validated on every change      |
+| `terraform` | push and PR    | Checks formatting (`terraform fmt -check`) and configuration (`terraform validate`)                                                            |
+| `publish`   | push to `main` | Builds the Docker image and pushes it to GitHub Container Registry (GHCR), tagged with the commit SHA and `latest`                             |
+| `e2e`       | push to `main` | Creates a kind cluster, runs `terraform apply` with the image that was just published, waits for the rollout and calls the API as a smoke test |
+
+### How it works
+
+- **Immutable image tags:** every build is published as `ghcr.io/<owner>/library-api:<commit-sha>`, so each deployment can be traced to a commit and rolled back easily.
+- **Same code path as local:** the `e2e` job uses the exact Terraform files from this repository. The only differences are the injected variables (`TF_VAR_db_password`, `TF_VAR_api_image`), which point to a throwaway password and the freshly published image.
+- **Readiness probe:** the API Deployment has a readiness probe, so `kubectl rollout status` only succeeds once Spring Boot is accepting connections. Without it, the smoke test would run before the application is ready.
+- **Smoke test:** the job calls `GET /books` through `kubectl port-forward` and fails the pipeline on any non-2xx response. On failure, it prints the pods, their events and the API logs.
+- **No secrets to configure:** publishing uses the built-in `GITHUB_TOKEN` with `packages: write`, and the database in CI exists only for the duration of the run.
+
+### Requirements
+
+The GHCR package must be **public** so the kind cluster in the runner can pull the image without credentials (Package settings → Change visibility). The image contains only the application jar; credentials are injected by Terraform at runtime.
+
+### Running the same checks locally
+
+```bash
+# Terraform checks (same as the `terraform` job)
+cd terraform
+terraform fmt -check -recursive
+terraform init -backend=false
+terraform validate
+
+# Tests (needs PostgreSQL, for example from docker-compose)
+SPRING_DATASOURCE_URL=jdbc:postgresql://localhost:5434/library \
+SPRING_DATASOURCE_USERNAME=postgres \
+SPRING_DATASOURCE_PASSWORD=<your-password> \
+SPRING_FLYWAY_ENABLED=true \
+./mvnw clean verify
+```
