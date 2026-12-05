@@ -85,6 +85,7 @@ jobs:
           tags: |
             ${{ env.IMAGE }}:${{ github.sha }}
             ${{ env.IMAGE }}:latest
+
   e2e:
     needs: publish
     runs-on: ubuntu-latest
@@ -124,3 +125,23 @@ jobs:
           kubectl get pods -n library
           kubectl describe pods -n library
           kubectl logs deploy/library-api -n library --tail=100
+
+  terraform:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: terraform
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: hashicorp/setup-terraform@v3
+
+      - name: Terraform fmt
+        run: terraform fmt -check -recursive
+
+      - name: Terraform init
+        run: terraform init -backend=false
+
+      - name: Terraform validate
+        run: terraform validate
