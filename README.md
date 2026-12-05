@@ -127,7 +127,7 @@ kubectl port-forward -n library svc/library-api 8081:8080
 In another terminal:
 
 ```bash
-curl http://localhost:8081/book
+curl http://localhost:8081/books
 ```
 
 An empty list (`[]`) with HTTP 200 means the API reached the database and the Flyway migrations ran.
