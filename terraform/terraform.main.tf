@@ -176,6 +176,15 @@ resource "kubernetes_deployment" "api" {
             name  = "SPRING_FLYWAY_ENABLED"
             value = "true"
           }
+
+          readiness_probe {
+            tcp_socket {
+              port = 8080
+            }
+            initial_delay_seconds = 10
+            period_seconds        = 5
+            failure_threshold     = 30
+          }
         }
       }
     }
